@@ -1,0 +1,272 @@
+{
+  "updatedAt": "2026-07-06T19:28:14.001Z",
+  "createdAt": "2026-07-05T21:16:57.535Z",
+  "id": "RnPspnSIw2HGss6i",
+  "name": "RAG Retrieve+Rerank Tool",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "id": "0362b2d7-52df-4351-91d7-9a578eee002c",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -400,
+        160
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "query",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "45fbb31b-87a2-423f-83ee-af31095b7178",
+      "name": "Supabase Vector Store (Get Many)",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        -140,
+        160
+      ],
+      "parameters": {
+        "mode": "load",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "prompt": "={{ $json.query }}",
+        "topK": 20,
+        "includeDocumentMetadata": true,
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "oZnwWIiOXkpe6vte",
+          "name": "Supabase - Company DQ"
+        }
+      }
+    },
+    {
+      "id": "b124cb6d-015d-40bc-85e5-e6359f8fc5af",
+      "name": "Embeddings OpenAI2",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -140,
+        420
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "kdWSXuskIj876INq",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "id": "65d82344-0aaa-41bc-957d-d9dd390ad8cb",
+      "name": "Format Candidates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        120,
+        160
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\n\nconst candidates = items.map((item, i) => {\n  const doc = item.json.document || item.json;\n  return {\n    index: i,\n    pageContent: doc.pageContent || '',\n    metadata: doc.metadata || {},\n  };\n});\n\nconst listText = candidates\n  .map(c => `[${c.index}] ${c.pageContent.slice(0, 800)}`)\n  .join('\\n\\n---\\n\\n');\n\nconst query = $('When Executed by Another Workflow').first().json.query;\n\nreturn [{\n  json: {\n    query,\n    candidates,\n    listText,\n  }\n}];\n"
+      }
+    },
+    {
+      "id": "7f33df07-eec7-449f-9690-8a52ebb7089f",
+      "name": "Rerank",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        480,
+        160
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are scoring how relevant each retrieved text chunk is to a user's question, for a financial data retrieval system covering Adani Ports/APSEZ and Reliance Industries.\n\nQuestion: {{ $json.query }}\n\nChunks:\n{{ $json.listText }}\n\nFor each chunk (by its [index] number), give a relevance score from 0 (irrelevant) to 10 (directly and completely contains the fact/figure needed to answer the question). A chunk containing the exact fact asked about should score 9-10. A chunk about the same company but a different fact should score 3-5. A chunk about an unrelated company or topic should score 0-1.\n\nRespond with ONLY a JSON array, no other text, in this exact format:\n[{\"index\": 0, \"score\": 7}, {\"index\": 1, \"score\": 2}]\n\nScore every chunk listed above, in order, one entry per chunk."
+      }
+    },
+    {
+      "id": "3cee9290-ba84-4eb4-8fd0-9127029c950c",
+      "name": "DeepSeek Chat Model2",
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1,
+      "position": [
+        480,
+        420
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "deepSeekApi": {
+          "id": "Dq6yYapvCVN1pWWO",
+          "name": "DeepSeek account"
+        }
+      }
+    },
+    {
+      "id": "89c807f9-0770-4be9-b8b7-f049ba97e859",
+      "name": "Parse & Select Top 8",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        160
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const raw = $json.text || $json.output || '';\n\nlet scores = [];\ntry {\n  const match = raw.match(/\\[[\\s\\S]*\\]/);\n  scores = JSON.parse(match ? match[0] : raw);\n} catch (e) {\n  scores = [];\n}\n\nconst candidates = $('Format Candidates').first().json.candidates;\nconst scoreMap = new Map(scores.map(s => [s.index, s.score]));\n\nconst ranked = candidates\n  .map(c => ({ ...c, score: scoreMap.has(c.index) ? scoreMap.get(c.index) : 0 }))\n  .sort((a, b) => b.score - a.score)\n  .slice(0, 8);\n\nconst formatted = ranked\n  .map(c => {\n    const src = c.metadata?.source || c.metadata?.file_name || c.metadata?.blobType || 'unknown source';\n    return `Source: ${src}\\n${c.pageContent}`;\n  })\n  .join('\\n\\n---\\n\\n');\n\nreturn [{\n  json: {\n    output: formatted || 'No relevant information found in the retrieved candidates.',\n    contexts: ranked.map(c => c.pageContent)\n  }\n}];\n"
+      }
+    },
+    {
+      "id": "46f044c7-d234-4d5b-b2e4-8f81b38d7a23",
+      "name": "Note - Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -220
+      ],
+      "parameters": {
+        "content": "## RAG Retrieve+Rerank Tool — Sub-workflow Overview\nCalled by Company Data Query's AI Agent as a tool (Call n8n Sub-Workflow Tool). Retrieves a wide candidate pool (top 20 by vector similarity — wider than the old direct-tool's topK 8), then a single LLM call scores all 20 for relevance and keeps the top 8 before returning to the agent. 7 nodes total. See rag-fetch/claude.md for full node-level docs.",
+        "height": 160,
+        "width": 1480,
+        "color": 2
+      }
+    },
+    {
+      "id": "bbc515b6-b9ba-40d3-af97-d8bc21ca8b23",
+      "name": "Note - Retrieve Candidates",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -20
+      ],
+      "parameters": {
+        "content": "## 1. Retrieve Candidates (top 20)\nWhen Executed by Another Workflow receives the query from the calling agent. Supabase Vector Store (Get Many) runs a similarity search (mode: load, topK 20) against the same \"documents\" table ingestion writes to. Format Candidates (Code) numbers the 20 results 0-19 and re-attaches the original query for the rerank step.",
+        "height": 620,
+        "width": 800,
+        "color": 4
+      }
+    },
+    {
+      "id": "ee7b5ad8-bdd9-44a3-af98-3140940b2897",
+      "name": "Note - Rerank Select",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        380,
+        -20
+      ],
+      "parameters": {
+        "content": "## 2. Rerank & Select Top 8\nRerank (Basic LLM Chain) asks DeepSeek to score all 20 candidates 0-10 for relevance to the query. Parse & Select Top 8 (Code) parses those scores, sorts descending, and keeps the top 8 — falling back to original similarity order if the LLM's response fails to parse.",
+        "height": 620,
+        "width": 640,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store (Get Many)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store (Get Many)": {
+      "main": [
+        [
+          {
+            "node": "Format Candidates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI2": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store (Get Many)",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Candidates": {
+      "main": [
+        [
+          {
+            "node": "Rerank",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeepSeek Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Rerank",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rerank": {
+      "main": [
+        [
+          {
+            "node": "Parse & Select Top 8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "nodeGroups": [],
+  "pinData": null,
+  "versionId": "f84bed7f-6784-4520-9f0d-e6df1ad58261",
+  "activeVersionId": "f84bed7f-6784-4520-9f0d-e6df1ad58261",
+  "versionCounter": 3,
+  "triggerCount": 0,
+  "sourceWorkflowId": null,
+  "tags": []
+}

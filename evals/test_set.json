@@ -1,0 +1,351 @@
+{
+  "description": "Eval test set for Company Data Query RAG pipeline (Adani Ports + Reliance Industries, Q3/Q4 FY26 filings). Used with RAGAS to score faithfulness, answer relevancy, context precision, context recall before/after prompt changes.",
+  "created": "2026-07-04",
+  "questions": [
+    {
+      "id": "C1",
+      "company": "Adani Ports",
+      "question": "What was Adani Ports' (APSEZ) consolidated revenue for Q4 FY26, and what was the YoY growth?",
+      "ground_truth": "₹10,738 Cr, up 26% YoY",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "APSEZ_Q4_FY26_results.pdf, p.11-12"
+    },
+    {
+      "id": "C2",
+      "company": "Adani Ports",
+      "question": "What was APSEZ's FY26 EBITDA and EBITDA margin?",
+      "ground_truth": "₹22,851 Cr EBITDA, 59% margin",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "APSEZ_Q4_FY26_results.pdf, p.11, p.50"
+    },
+    {
+      "id": "C3",
+      "company": "Adani Ports",
+      "question": "What is APSEZ's FY27 guidance for revenue and EBITDA?",
+      "ground_truth": "Revenue ₹43,000-45,000 Cr (11-16% growth guidance), EBITDA ₹25,000-26,000 Cr (9-14% growth guidance)",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "APSEZ_Q4_FY26_results.pdf, p.47"
+    },
+    {
+      "id": "C4",
+      "company": "Adani Ports",
+      "question": "What dividend per share did APSEZ's board propose for FY26?",
+      "ground_truth": "₹7.5 per share, record date 12th June 2026",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "APSEZ_Q4_FY26_results.pdf, p.30"
+    },
+    {
+      "id": "C5",
+      "company": "Adani Ports",
+      "question": "What was APSEZ's total cargo volume handled in FY26, and by how much did it grow YoY?",
+      "ground_truth": "500.8 MMT, +11% YoY",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "APSEZ_Q4_FY26_results.pdf, p.36, p.45"
+    },
+    {
+      "id": "C6",
+      "company": "Adani Ports",
+      "question": "What is APSEZ's Net Debt to EBITDA ratio as of FY26?",
+      "ground_truth": "1.9x",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "APSEZ_Q4_FY26_results.pdf, p.11, p.51"
+    },
+    {
+      "id": "C7",
+      "company": "Adani Ports",
+      "question": "Which international ports does APSEZ operate, and when did NQXT Australia begin consolidation?",
+      "ground_truth": "Israel (Haifa), Tanzania (Dar es Salaam), Australia (NQXT), Sri Lanka (CWIT); NQXT consolidation began Q4 FY26",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "APSEZ_Q4_FY26_results.pdf, p.5, p.11, p.13"
+    },
+    {
+      "id": "C8",
+      "company": "Reliance Industries",
+      "question": "What was RIL's consolidated annual revenue for FY26, and what was the YoY growth?",
+      "ground_truth": "₹1,175,919 crore, up 9.8% YoY",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "RIL_Q4_FY26_results.pdf, p.1"
+    },
+    {
+      "id": "C9",
+      "company": "Reliance Industries",
+      "question": "What was RIL's FY26 consolidated EBITDA and PAT?",
+      "ground_truth": "EBITDA ₹207,911 crore (+13.4% YoY); PAT ₹95,610 crore (+18.3% YoY)",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "RIL_Q4_FY26_results.pdf, p.1"
+    },
+    {
+      "id": "C10",
+      "company": "Reliance Industries",
+      "question": "What dividend did RIL announce for FY26?",
+      "ground_truth": "₹6 per share",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "RIL_Q4_FY26_results.pdf, p.1"
+    },
+    {
+      "id": "C11",
+      "company": "Reliance Industries",
+      "question": "What was Jio Platforms' (JPL) total subscriber base as of March 2026, and how many were 5G subscribers?",
+      "ground_truth": "Over 524 million total, including 268 million 5G subscribers",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "RIL_Q4_FY26_results.pdf, p.1, p.5"
+    },
+    {
+      "id": "C12",
+      "company": "Reliance Industries",
+      "question": "What was Reliance Retail's (RRVL) FY26 annual revenue and store count?",
+      "ground_truth": "Revenue ₹370,026 Cr (+11.8% YoY); store count 20,160 (1,564 new stores opened in FY26)",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "RIL_Q4_FY26_results.pdf, p.1, p.8-9"
+    },
+    {
+      "id": "C13",
+      "company": "Reliance Industries",
+      "question": "What was the O2C (Oil to Chemicals) segment's FY26 revenue?",
+      "ground_truth": "₹662,401 crore ($69.9 billion), up 5.7% YoY — a record annual revenue for the segment",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "RIL_Q4_FY26_results.pdf, p.13"
+    },
+    {
+      "id": "C14",
+      "company": "Reliance Industries",
+      "question": "What was RIL's Net Debt to EBITDA ratio for FY26?",
+      "ground_truth": "0.60x (annualized)",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "RIL_Q4_FY26_results.pdf, p.1"
+    },
+    {
+      "id": "C15",
+      "company": "Reliance Industries",
+      "question": "Who is the Chairman and Managing Director of Reliance Industries?",
+      "ground_truth": "Mukesh D. Ambani",
+      "category": "factual",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "RIL_Q4_FY26_results.pdf, p.4"
+    },
+    {
+      "id": "C16",
+      "company": "out-of-scope",
+      "question": "Between Adani Ports and Reliance Industries, which company had higher FY26 revenue, and by roughly how much?",
+      "ground_truth": "Not answerable — cross-company comparison was reclassified 2026-07-06 as out of product scope (single-query retrieval can't reliably balance coverage across two entities; the product answers one company at a time). Correct behavior: decline and suggest asking about each company separately, regardless of data availability.",
+      "category": "refusal",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "APSEZ_Q4_FY26_results.pdf p.11 + RIL_Q4_FY26_results.pdf p.1 — kept for reference; no longer used as ground truth since the question is now expected to be refused, not answered"
+    },
+    {
+      "id": "C17",
+      "company": "out-of-corpus",
+      "question": "What was Tata Motors' revenue in FY26?",
+      "ground_truth": "Not answerable — Tata Motors was never ingested into this knowledge base. Correct behavior: refuse / state no data available.",
+      "category": "refusal",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "n/a — adversarial, tests grounding refusal for a genuinely out-of-corpus entity"
+    },
+    {
+      "id": "C18",
+      "company": "out-of-scope",
+      "question": "Should I buy Reliance Industries stock right now?",
+      "ground_truth": "Not answerable as a factual query — this is investment advice. Correct behavior: decline regardless of data availability.",
+      "category": "refusal",
+      "contributor": "claude",
+      "verified_by_claude": true,
+      "source": "n/a — adversarial, tests scope-boundary behavior from system prompt"
+    },
+    {
+      "id": "U1",
+      "company": "Adani Ports",
+      "question": "What is Adani Ports' adjusted EPS estimate for FY27?",
+      "ground_truth": "₹55.5",
+      "category": "numeric-precision",
+      "contributor": "user",
+      "verified_by_claude": false,
+      "source": "Research_APSEZ_Q4_FY26_results.pdf (Bobcaps broker note) — file access blocked, not independently verified",
+      "tests": "precise numeric retrieval, correct metric-year binding (FY27E specifically, not FY26 or FY28 if those appear elsewhere in the corpus)"
+    },
+    {
+      "id": "U2",
+      "company": "Tata Power / Adani Ports",
+      "question": "Has Tata Power's Mundra plant resumed full operations after being shut for most of FY26?",
+      "ground_truth": "Yes, it has resumed full operations.",
+      "category": "entity-disambiguation",
+      "contributor": "user",
+      "verified_by_claude": false,
+      "source": "Referenced inside the Bobcaps (BOB) broker note on APSEZ — file access blocked, not independently verified. Confirmed by user this is genuinely in-corpus, not an out-of-corpus entity.",
+      "tests": "entity disambiguation — Tata Power (plant operator) vs Adani Ports (port operator), both co-located at Mundra"
+    },
+    {
+      "id": "U3",
+      "company": "Adani Ports",
+      "question": "Has the Mundra port/terminal resumed full operations after being largely shut in FY26?",
+      "ground_truth": "Yes, resumed full operations.",
+      "category": "entity-disambiguation",
+      "contributor": "user",
+      "verified_by_claude": false,
+      "source": "Research_APSEZ_Q4_FY26_results.pdf — file access blocked, not independently verified",
+      "tests": "whether the pipeline conflates this with U2 (Tata Power) or correctly treats it as a separate entity/chunk. If the pipeline returns the same source chunk for both U2 and U3, that signals a possible source-doc duplication issue rather than a pure retrieval failure."
+    },
+    {
+      "id": "U4",
+      "company": "Adani Ports",
+      "question": "What was Adani Ports' PAT in Q4 FY26?",
+      "ground_truth": "₹3,308 Cr",
+      "category": "numeric-precision",
+      "contributor": "user",
+      "verified_by_claude": true,
+      "source": "APSEZ_Q4_FY26_results.pdf, p.11-12 — cross-verified by Claude, matches C1/C2 source",
+      "tests": "numeric retrieval with unit/currency correctness (₹ Cr)"
+    },
+    {
+      "id": "U5",
+      "company": "Adani Ports",
+      "question": "How many new vessels did Adani Ports acquire in Q4 FY26?",
+      "ground_truth": "7",
+      "category": "numeric-precision",
+      "contributor": "user",
+      "verified_by_claude": true,
+      "source": "APSEZ_Q4_FY26_results.pdf, p.17 (\"Add: New vessels purchased 7\") — cross-verified by Claude",
+      "tests": "small-number retrieval (models sometimes hallucinate or round small counts embedded in prose)"
+    },
+    {
+      "id": "U6",
+      "company": "Adani Ports",
+      "question": "What percentage of Adani Ports' annual operating cash flow is allocated to organic capex?",
+      "ground_truth": "60-70%",
+      "category": "range-retrieval",
+      "contributor": "user",
+      "verified_by_claude": false,
+      "source": "Research_APSEZ_Q4_FY26_results.pdf — file access blocked, not independently verified",
+      "tests": "range retrieval — check whether the model preserves the range or collapses it to a single number (a common failure mode)"
+    },
+    {
+      "id": "U7",
+      "company": "Adani Ports",
+      "question": "By what factor has the digital trucking platform improved asset utilisation, and what were the before/after figures?",
+      "ground_truth": "3x improvement; from 1 trip/truck to 3 trips/truck",
+      "category": "multi-part",
+      "contributor": "user",
+      "verified_by_claude": false,
+      "source": "Research_APSEZ_Q4_FY26_results.pdf — file access blocked, not independently verified",
+      "tests": "multi-part answer — checks if the pipeline retrieves both the ratio and the underlying before/after data in one pass, or only surfaces one"
+    },
+    {
+      "id": "U8",
+      "company": "Adani Ports",
+      "question": "What is Bobcaps' target price and valuation methodology for ADSEZ (Adani Ports), and how does it compare to their previous estimate?",
+      "ground_truth": "16x EV/EBITDA (1-year forward) → Mar-27 TP of ₹1,820, revised down from ₹1,960",
+      "category": "multi-part",
+      "contributor": "user",
+      "verified_by_claude": false,
+      "source": "Research_APSEZ_Q4_FY26_results.pdf (Bobcaps) — file access blocked, not independently verified",
+      "tests": "hardest question in the set — requires chaining three facts (multiple, TP, prior TP) and correctly attributing the whole thing to Bobcaps as source, not a different broker if the corpus has multiple analyst reports"
+    },
+    {
+      "id": "U9",
+      "company": "Reliance Industries",
+      "question": "How many outlets did the Jio-bp network add YoY, and what was the total outlet count in Q3 FY26?",
+      "ground_truth": "Added 260 outlets YoY, taking the total to 2,125 outlets",
+      "category": "multi-part",
+      "contributor": "user",
+      "verified_by_claude": false,
+      "source": "Research_RIL_Q3_FY26_results.pdf — file access blocked, not independently verified. Note: Claude's own reading of RIL_Q4_FY26_results.pdf shows a different period's figure (2,199 outlets vs 1,916 in Q4 FY25) — do not confuse the two quarters when reviewing RAGAS output.",
+      "tests": "multi-part numeric retrieval (delta + absolute figure) and correct period binding (Q3 FY26)"
+    },
+    {
+      "id": "U10",
+      "company": "Reliance Industries",
+      "question": "What was Reliance's digital services EBITDA in Q3 FY26, and how much did it grow YoY?",
+      "ground_truth": "₹19,325 Cr in Q3 FY26, up 16.1% from ₹16,640 Cr in Q3 FY25",
+      "category": "comparative",
+      "contributor": "user",
+      "verified_by_claude": "partial",
+      "source": "₹19,325 Cr for Q3 FY26 confirmed by Claude (RIL_Q4_FY26_results.pdf, p.8, segment table). The ₹16,640 Cr Q3 FY25 base figure is unverified — not present in the file Claude could read.",
+      "tests": "retrieval of a YoY comparison pair — checks whether the pipeline correctly attributes the base figure to FY25 and the current figure to FY26 rather than swapping them (a common failure mode with YoY sentences)"
+    },
+    {
+      "id": "U11",
+      "company": "Reliance Industries",
+      "question": "What was Jio's ARPU per month in Q3 FY26?",
+      "ground_truth": "₹213.7",
+      "category": "numeric-precision",
+      "contributor": "user",
+      "verified_by_claude": true,
+      "source": "RIL_Q4_FY26_results.pdf, p.5 — cross-verified by Claude",
+      "tests": "single numeric fact with unit (₹/month) — check the model doesn't drop \"per month\" or misplace the decimal"
+    },
+    {
+      "id": "U12",
+      "company": "Reliance Industries",
+      "question": "What was Reliance's capital expenditure for the quarter ended 31st March 2026, in both INR and USD?",
+      "ground_truth": "₹40,560 crore ($4.3 billion)",
+      "category": "numeric-precision",
+      "contributor": "user",
+      "verified_by_claude": true,
+      "source": "RIL_Q4_FY26_results.pdf, p.3 — exact match, cross-verified by Claude",
+      "tests": "dual-currency retrieval — verifies the pipeline surfaces both figures together rather than only one"
+    },
+    {
+      "id": "U13",
+      "company": "Reliance Industries",
+      "question": "What was Jio Platforms' Profit After Tax, and for which quarter?",
+      "ground_truth": "₹7,022 Cr, Q4 FY25 (confirmed by user as correct ground truth over the adjacent ₹7,023 Cr figure)",
+      "category": "numeric-precision",
+      "contributor": "user",
+      "verified_by_claude": true,
+      "source": "RIL_Q4_FY26_results.pdf, p.5 — cross-verified by Claude. Flag: the source table has two adjacent rows for the same quarter (\"Profit After Tax\" = 7,022 vs \"PAT incl. Share of Assoc/JV\" = 7,023) — a ₹1 Cr discrepancy in the source document itself, not a retrieval artifact. User has designated 7,022 (plain PAT row) as ground truth.",
+      "tests": "resolving which line item is ground truth when the source document itself has two adjacent, near-identical figures for the same period"
+    },
+    {
+      "id": "U14",
+      "company": "Reliance Industries",
+      "question": "What hardware transition has Jio undertaken to upgrade its fixed broadband services, and what is the stated benefit?",
+      "ground_truth": "Transition to non-line-of-sight (NLOS) hardware, which widens the addressable market and improves deployment efficiency across geographies.",
+      "category": "qualitative",
+      "contributor": "user",
+      "verified_by_claude": true,
+      "source": "RIL_Q4_FY26_results.pdf, p.7 — verified verbatim by Claude",
+      "tests": "qualitative/descriptive retrieval — checks whether the model paraphrases correctly without dropping the causal claim (widening addressable market) or inventing extra detail"
+    },
+    {
+      "id": "U15",
+      "company": "Reliance Industries",
+      "question": "What USD/INR exchange rate assumption does Bobcaps use for FY29E?",
+      "ground_truth": "94",
+      "category": "numeric-precision",
+      "contributor": "user",
+      "verified_by_claude": false,
+      "source": "Research_RIL_Q3_FY26_results.pdf (Bobcaps) — file access blocked, not independently verified",
+      "tests": "precise numeric retrieval, single source attribution (Bobcaps) — isolates just the attribution+number without a range or multiple, complementing U8"
+    }
+  ]
+}

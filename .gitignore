@@ -1,0 +1,20 @@
+# Python virtual env / cache
+evals/.venv/
+evals/__pycache__/
+*.pyc
+
+# secrets
+.env
+evals/.env
+
+# local claude settings
+.claude/
+
+# large raw eval run dumps and logs — kept locally for reference,
+# RESULTS.md / IMPROVEMENT_PLAN.md / test_set.json are the readable record
+evals/20[0-9][0-9]-*.json
+evals/raw_*.json
+evals/full_run*.log
+
+# OS junk
+.DS_Store

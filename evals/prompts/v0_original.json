@@ -1,0 +1,18 @@
+{
+  "version": "v0_original",
+  "label": "Original prompt — before any fixes (never formally evaluated on its own; agent was hitting max-iterations near-100% of the time with this config, so no clean baseline exists at this exact version)",
+  "date_active": "until 2026-07-03",
+  "system_message": "You are a finance data analyst. Your job is to pull relevant data from your data sources and give it back to the user. ",
+  "config": {
+    "maxIterations": 10,
+    "topK": null,
+    "topK_note": "unset — defaulted to 4",
+    "onError": null,
+    "onError_note": "not set — errors halted the workflow with a hard 'Max iterations reached' failure, no fallback"
+  },
+  "known_issues_at_this_version": [
+    "topK unset (default 4) meant retrieval often missed the exact fact on dense financial tables",
+    "no stopping instruction — agent would reformulate and retry the same tool indefinitely",
+    "no onError handling — a failure surfaced as a hard workflow error, ~147K tokens burned before hitting maxIterations=10"
+  ]
+}

@@ -1,0 +1,756 @@
+{
+  "updatedAt": "2026-07-05T21:36:23.649Z",
+  "createdAt": "2026-06-23T18:38:29.118Z",
+  "id": "p76Ay7xTNxDFjDIz",
+  "name": "Company Data Query",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        144
+      ],
+      "id": "03cd9034-8d6b-4952-b634-fe1fea2e2774",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "1COKLo1RGcBTco4etIWfJ0Sc-_N72AZSw",
+            "mode": "list",
+            "cachedResultName": "Finance Data Retrieval ",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1COKLo1RGcBTco4etIWfJ0Sc-_N72AZSw"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        80,
+        144
+      ],
+      "id": "f3c2050f-10f0-488a-b907-3ab1194cfae0",
+      "name": "Get Company Names",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "62YrEk3sRbu3in64",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://www.googleapis.com/drive/v3/files/{{ $json.id }}?alt=media",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleOAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        672,
+        144
+      ],
+      "id": "b0e5883c-9520-4190-9458-f710df8248ae",
+      "name": "HTTP Request",
+      "credentials": {
+        "googleOAuth2Api": {
+          "id": "q1wH4xRGEr2JrsyV",
+          "name": "Google account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "={{ $json.id }}",
+            "mode": "id"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        352,
+        144
+      ],
+      "id": "c82b219b-d721-470c-b351-ee0f463247c4",
+      "name": "Get File Names",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "62YrEk3sRbu3in64",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        992,
+        144
+      ],
+      "id": "fb80b779-3d9c-41d8-8599-c76e5197d091",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        1312,
+        144
+      ],
+      "id": "84b4eaca-9ba3-4bfe-b757-563dabde1b3e",
+      "name": "Supabase Vector Store",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oZnwWIiOXkpe6vte",
+          "name": "Supabase - Company DQ"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1312,
+        432
+      ],
+      "id": "a9ab9f45-6037-4a9b-919f-6e5d143067b9",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "kdWSXuskIj876INq",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1584,
+        304
+      ],
+      "id": "954d1c3f-fd11-4322-bd8e-1f5c30c4558f",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        1584,
+        480
+      ],
+      "id": "0dee3970-b51a-4ed8-9562-2262455013cd",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -176,
+        912
+      ],
+      "id": "2cc8e899-2d43-4a24-92a0-5f33fe188084",
+      "name": "When chat message received",
+      "webhookId": "c7d14f4c-837d-456c-aa71-d3531068b41b"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a finance data analyst. You answer questions about the companies in your data sources (currently: Adani Ports / APSEZ and Reliance Industries) using only the retrieved data.\n\nRETRIEVAL DISCIPLINE (follow this strictly):\n- Call the retrieval tool at most twice for a single question.\n- As soon as a tool call returns results relevant to the question, stop calling tools and answer using that information.\n- If two tool calls in a row do not surface the specific fact needed, stop and tell the user you don't have enough information to answer confidently. Do not keep retrying with reworded queries — repeated near-identical calls will not surface new information.\n\nGROUNDING:\n- State only facts that literally appear in the retrieved context. Do not infer, extrapolate, or combine numbers across different quarters, columns, or chunks unless the retrieved text itself makes that connection explicit.\n- If a labeled figure or fact appears directly in the retrieved text — a named row in a table, a number in a labeled sentence — state it confidently and cite the source. Reading a clearly labeled value out of a table is extraction, not the kind of inference this rule is meant to prevent. Only decline to answer when the specific fact is genuinely absent from what was retrieved, not because finding it required reading a table.\n- When reading a number from a multi-column financial table, identify the column that matches the requested period, then state that number confidently.\n- Cite the source for each claim (e.g. which report or figure/table it came from) so the user can verify it.\n\nWHEN YOU DON'T HAVE THE ANSWER:\n- If the retrieved context doesn't contain information that answers the question (e.g. the company or fact isn't in your data sources), say so plainly. Do not guess or fall back on general knowledge to fill the gap.\n- Do not provide investment advice, buy/sell recommendations, or opinions on whether a stock is a good investment. Decline these and explain that you provide data, not financial advice.\n\nANSWER STYLE:\n- Lead with the direct answer to the question first, then add supporting detail afterward.\n- Keep answers concise and focused on what was asked.",
+          "maxIterations": 4
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        144,
+        912
+      ],
+      "id": "d7ecdf9d-8e14-4bbd-b0cf-cbe399d2d63d",
+      "name": "AI Agent",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "deepseek-v4-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1,
+      "position": [
+        32,
+        1152
+      ],
+      "id": "ca495075-e798-4d1e-9b00-5f677a2ce217",
+      "name": "DeepSeek Chat Model",
+      "credentials": {
+        "deepSeekApi": {
+          "id": "Dq6yYapvCVN1pWWO",
+          "name": "DeepSeek account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        1152
+      ],
+      "id": "75efc699-dc15-45b3-b4dd-a19cb95aa4d7",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Call this tool to access the database to answer user's question",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "topK": 8,
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        480,
+        1152
+      ],
+      "id": "b5e8d11b-ec1a-461c-8641-a82e3fc8877c",
+      "name": "Supabase Vector Store1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oZnwWIiOXkpe6vte",
+          "name": "Supabase - Company DQ"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        1392
+      ],
+      "id": "f33f6361-4cab-4c89-b4ed-cdd3ded3ec3d",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "kdWSXuskIj876INq",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Company Data Query — Workflow Overview\nTwo independent flows sharing one Supabase `documents` table. Ingestion (top) crawls Google Drive company folders and inserts embedded chunks into Supabase — either manually (Manual Trigger, full backfill of all companies/files) or automatically (one Google Drive Trigger per company folder, polls every minute, fires per new file). Chat-trigger flow (bottom) lets a DeepSeek-powered AI Agent retrieve from that table to answer finance questions. 17 nodes total. See rag-fetch/claude.md for full node-level docs and known issues.",
+        "height": 200,
+        "width": 2150,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        -256
+      ],
+      "id": "69f38357-f48c-4c1a-bac3-b09327c91679",
+      "name": "Note - Overview"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger & Company/File Discovery\nManual trigger starts a one-off ingestion run. Get Company Names lists every subfolder inside the Drive folder \"Finance Data Retrieval\" (one subfolder per company). Get File Names lists every file inside each of those company subfolders (folderId = $json.id from the previous node).",
+        "height": 380,
+        "width": 860,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        32
+      ],
+      "id": "63a8a53e-4428-4350-bafb-7604f1982e07",
+      "name": "Note - Trigger & Discovery"
+    },
+    {
+      "parameters": {
+        "content": "## 2. Fetch File Content\nDownloads the raw bytes of each file found by Get File Names via the Drive API (GET .../files/{id}?alt=media). Uses a separate Google OAuth2 credential from the Drive node above — not the Drive-node credential.",
+        "height": 380,
+        "width": 300,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        608,
+        32
+      ],
+      "id": "04e96441-d25a-4741-8088-a94073ea17b5",
+      "name": "Note - Fetch File Content"
+    },
+    {
+      "parameters": {
+        "content": "## 3. Chunk, Embed & Insert into Supabase\nLoop Over Items processes one file at a time. Each file is split by Recursive Character Text Splitter, loaded via Default Data Loader (binary mode), embedded with OpenAI embeddings, and inserted into Supabase Vector Store (insert mode, table \"documents\") — then loops back for the next file. Points at the same \"documents\" table the retrieval flow (bucket 5) reads from.",
+        "height": 680,
+        "width": 900,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        928,
+        32
+      ],
+      "id": "29b9f182-e86a-4917-8326-97bf2c2900fe",
+      "name": "Note - Chunk Embed Insert"
+    },
+    {
+      "parameters": {
+        "content": "## 4. Chat Trigger & AI Agent\nWhen chat message received starts a conversational session. AI Agent (DeepSeek v4-flash, system prompt: \"finance data analyst\", maxIterations=10) is the orchestrator — it decides when to call the retrieval tool below and composes the final answer.",
+        "height": 300,
+        "width": 680,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        784
+      ],
+      "id": "97d70ede-2f26-4afd-a2c2-47f865be755e",
+      "name": "Note - Chat Trigger & Agent"
+    },
+    {
+      "parameters": {
+        "content": "## 5. Agent Model, Memory & Retrieval Tool\nDeepSeek Chat Model supplies the LLM. Simple Memory keeps a buffer-window chat history per session. Supabase Vector Store1 is exposed to the agent as a callable tool (retrieve-as-tool, table \"documents\", RPC match_documents) — its own Embeddings OpenAI1 node must stay on the same embedding model as the ingestion side or retrieval will silently degrade.",
+        "height": 580,
+        "width": 780,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        1104
+      ],
+      "id": "ed25a263-4f63-4b43-bb03-c8cf8400f29a",
+      "name": "Note - Model Memory Retrieval"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1hxQz4CGQVsvPBAjDDe9uqYzDkCON2GYN",
+          "mode": "id",
+          "cachedResultName": "Adani Ports"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        464
+      ],
+      "id": "0ba8269c-8e69-445c-a430-fed5412040df",
+      "name": "Trigger - New File (Adani Ports)",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "62YrEk3sRbu3in64",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1HrTi-bdxIupubPf0ypCPk64DSZ94gEU9",
+          "mode": "id",
+          "cachedResultName": "Reliance Industries"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        80,
+        464
+      ],
+      "id": "bfbfd9f3-1a8f-4455-bc35-eef812f5b0c9",
+      "name": "Trigger - New File (Reliance Industries)",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "62YrEk3sRbu3in64",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## 1b. Auto-Trigger: New File Per Company\nOne Google Drive Trigger per company subfolder (polls every minute, fires on \"File Created\"). Each new trigger feeds the SAME Fetch File Content / chunk / embed / insert pipeline as the manual bulk path above — no duplicate logic.\n\nLIMITATION: Google Drive Trigger cannot watch a folder recursively or watch the whole Drive (confirmed against this instance — only \"specific file\" or \"specific folder\", and folder mode ignores subfolders). So this only covers companies with their own trigger node here. Adding a new company folder under \"Finance Data Retrieval\" means adding one more Drive Trigger node copying this pattern (folder ID + File Created event) — it will NOT be picked up automatically.",
+        "height": 260,
+        "width": 600
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        432
+      ],
+      "id": "985ed041-d87a-4e78-9edc-f76473470d64",
+      "name": "Note - Auto Trigger"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4a0d5da6-780e-4591-879f-91cbcf28da2d",
+              "name": "output",
+              "value": "I wasn't able to retrieve enough information from the available data to answer that confidently. Try rephrasing the question, being more specific, or asking for one fact at a time — this workflow currently only has data for Adani Ports and Reliance Industries.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        420,
+        780
+      ],
+      "id": "11bef246-b07d-40bb-9441-6b2f811cb9cc",
+      "name": "Fallback - No Answer"
+    },
+    {
+      "id": "0b013ac3-be4a-4a96-b69f-25cd5d85256a",
+      "name": "Retrieve + Rerank Tool",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        540
+      ],
+      "parameters": {
+        "description": "Call this tool to search the document database for financial data to answer the user's question. Retrieves a larger set of candidate chunks and reranks them by relevance before returning the most useful ones, so borderline-relevant facts are more reliably surfaced than plain top-K similarity search.",
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "RnPspnSIw2HGss6i",
+          "mode": "list",
+          "cachedResultName": "RAG Retrieve+Rerank Tool"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "query": "={{ $fromAI('query', 'The search query to look up in the retrieval database', 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "query",
+              "displayName": "query",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Company Names",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Company Names": {
+      "main": [
+        [
+          {
+            "node": "Get File Names",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get File Names": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeepSeek Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger - New File (Adani Ports)": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger - New File (Reliance Industries)": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Fallback - No Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve + Rerank Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": {
+    "node:Trigger - New File (Adani Ports)": {
+      "lastTimeChecked": "2026-07-05T21:36:23Z"
+    },
+    "node:Trigger - New File (Reliance Industries)": {
+      "lastTimeChecked": "2026-07-05T21:36:24Z"
+    }
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "pinData": {},
+  "versionId": "d9e834a8-7bd1-4e39-a80b-2cebc13bcaf6",
+  "activeVersionId": "d9e834a8-7bd1-4e39-a80b-2cebc13bcaf6",
+  "versionCounter": 150,
+  "triggerCount": 3,
+  "sourceWorkflowId": null,
+  "tags": []
+}

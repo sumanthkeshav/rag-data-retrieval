@@ -1,0 +1,27 @@
+{
+  "version": "v1_baseline",
+  "label": "First fix — topK 4→8 + simple stop-condition instruction. This is the version that produced 2026-07-03_baseline.json / raw_2026-07-03_baseline.json — the actual 'first round' comparison point.",
+  "date_active": "2026-07-03 through 2026-07-04 (until Phase 1 rewrite)",
+  "system_message": "You are a finance data analyst. Your job is to pull relevant data from your data sources and give it back to the user.\n\nOnce the retrieval tool returns results relevant to the question, stop calling tools and respond to the user directly using that information. Do not call the same tool again for the same question unless the previous result was empty or clearly irrelevant to the question asked — repeated identical or near-identical tool calls waste time and will not surface new information.",
+  "config": {
+    "maxIterations": 10,
+    "topK": 8,
+    "onError": null,
+    "onError_note": "not set yet — a residual ~9% of questions (3/33 in the baseline eval) still hit a hard 'Max iterations reached' error with no fallback"
+  },
+  "eval_result_files": {
+    "scored": "../2026-07-03_baseline.json",
+    "raw": "../raw_2026-07-03_baseline.json"
+  },
+  "mean_scores": {
+    "faithfulness": 0.826,
+    "answer_relevancy": 0.803,
+    "context_precision": 0.548,
+    "context_recall": 0.800
+  },
+  "reliability": {
+    "questions_total": 33,
+    "answered": 30,
+    "failed_max_iterations": 3
+  }
+}
