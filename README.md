@@ -1,8 +1,8 @@
 # Company Data Query — RAG Chatbot in n8n
 
-A chat-based RAG (retrieval-augmented generation) pipeline built entirely in [n8n](https://n8n.io), answering financial questions over a corpus of company filings and equity research reports (Adani Ports / APSEZ and Reliance Industries). Ingests documents from Google Drive, embeds and stores them in Supabase (pgvector), and serves answers through a DeepSeek-powered AI agent with tool-based retrieval.
+A chat-based RAG (retrieval-augmented generation) pipeline built entirely in [n8n](https://n8n.io), answering financial questions over a corpus of company filings and equity research reports (Adani Ports and Reliance Industries). Ingests documents from Google Drive, embeds and stores them in Supabase (pgvector), and serves answers through a DeepSeek-powered AI agent with tool-based retrieval.
 
-The interesting part of this project isn't the initial build — it's the **eval-driven iteration** that followed: a RAGAS-scored test set was used to measure every architecture change, catch a regression a prompt rewrite introduced, and validate (with a dedicated ablation run) that a specific fix was actually responsible for the improvement rather than a side effect of something else.
+The interesting part of this project is it's the **eval-driven iteration** that followed: a RAGAS-scored test set was used to measure every architecture change, catch a regression a prompt rewrite introduced, and validate (with a dedicated ablation run) that a specific fix was actually responsible for the improvement rather than a side effect of something else.
 
 ## RAGAS metrics used throughout this README
 
